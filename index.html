@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reiner Homigop | CS Student Portfolio</title>
+    <style>
+        :root {
+            --bg-dark: #0a0a0c;
+            --bg-card: #121216;
+            --bg-input: #181822;
+            --primary: #6366f1;
+            --primary-glow: rgba(99, 102, 241, 0.15);
+            --accent: #a855f7;
+            --gradient: linear-gradient(135deg, #6366f1, #a855f7);
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --border: rgba(255, 255, 255, 0.06);
+            --radius-lg: 16px;
+            --radius-md: 12px;
+            --radius-sm: 8px;
+        }
+        html {
+            scroll-behavior: smooth;
+        }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            font-family: sans-serif;
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+        h1, h2, h3, h4 {
+            font-family: sans-serif;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+        }
+        .container {
+            max-width: 1140px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+        section {
+            padding: 100px 0;
+        }
+        .section-title {
+            font-size: 2.5rem;
+            margin-bottom: 12px;
+            text-align: center;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .section-subtitle {
+            text-align: center;
+            color: var(--text-muted);
+            max-width: 650px;
+            margin: 0 auto 60px auto;
+            font-size: 1rem;
+            font-weight: 400;
+        }
+        .btn-primary {
+            background: var(--gradient);
+            color: #fff;
+            padding: 12px 32px;
+            border: none;
+            border-radius: var(--radius-sm);
+            font-family: inherit;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.2s ease;
+            box-shadow: 0 4px 20px var(--primary-glow);
+        }
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 24px rgba(99, 102, 241, 0.3);
+        }
+        header {
+            padding: 24px 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            left: 0;
+            z-index: 100;
+            backdrop-filter: blur(12px);
+            background: rgba(10, 10, 12, 0.75);
+            border-bottom: 1px solid var(--border);
+        }
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo {
+            font-family: sans-serif;
+            font-weight: 700;
+            font-size: 1.5rem;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: -1px;
+        }
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 32px;
+            background: rgba(255, 255, 255, 0.03);
+            padding: 8px 24px;
+            border-radius: 30px;
+            border: 1px solid var(--border);
+        }
+        nav ul li a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+        nav ul li a:hover, nav ul li a.active {
+            color: var(--text-main) !important;
+        }
+        .hero {
+            padding: 180px 0 60px 0;
+            position: relative;
+        }
+        .hero::before {
+            content: '';
+            position: absolute;
+            width: 350px;
+            height: 350px;
+            background: rgba(99, 102, 241, 0.15);
+            border-radius: 50%;
+            top: 10%;
+            left: -100px;
+            filter: blur(80px);
+            pointer-events: none;
+        }
+        .hero::after {
+            content: '';
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            background: rgba(168, 85, 247, 0.1);
+            border-radius: 50%;
+            bottom: 10%;
+            right: -50px;
+            filter: blur(90px);
+            pointer-events: none;
+        }
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            align-items: center;
+            gap: 60px;
+        }
+        .hero-text h2 {
+            font-size: 1.5rem;
+            font-weight: 500;
+            color: var(--text-muted);
+            margin-bottom: 8px;
+        }
+        .hero-text h1 {
+            font-size: 4rem;
+            line-height: 1.1;
+            margin-bottom: 24px;
+        }
+        .hero-text h1 span {
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .hero-text p {
+            color: var(--text-muted);
+            font-size: 1.05rem;
+            margin-bottom: 36px;
+            max-width: 520px;
+        }
+        .hero-image-wrapper {
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .hero-shape-bg {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            max-width: 360px;
+            max-height: 360px;
+            aspect-ratio: 1;
+            background: var(--gradient);
+            border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+            opacity: 0.2;
+            filter: blur(20px);
+            animation: morphing 10s ease-in-out infinite alternate;
+        }
+        @keyframes morphing {
+            0% { border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%; }
+            100% { border-radius: 50% 50% 30% 70% / 50% 60% 40% 50%; }
+        }
+        .hero-image-wrapper img {
+            position: relative;
+            z-index: 3;
+            width: 100%;
+            max-width: 340px;
+            height: auto;
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--border);
+            background: var(--bg-card);
+        }
+        .social-container {
+            display: flex;
+            justify-content: flex-start;
+            gap: 16px;
+            margin-bottom: 20px;
+        }
+        .social-btn {
+            width: 48px;
+            height: 48px;
+            border-radius: var(--radius-sm);
+            background-color: var(--bg-card);
+            border: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            font-weight: 600;
+            transition: all 0.2s ease;
+            text-decoration: none;
+        }
+        .social-btn:hover {
+            color: var(--text-main);
+            background-color: var(--bg-input);
+            border-color: var(--primary);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px var(--primary-glow);
+        }
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+        .portfolio-item {
+            position: relative;
+            background-color: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+        .portfolio-item-image-box {
+            position: relative;
+            aspect-ratio: 16/10;
+            overflow: hidden;
+            background-color: #1e1e24;
+            border-bottom: 1px solid var(--border);
+        }
+        .portfolio-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.5s ease;
+        }
+        .portfolio-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(10, 10, 12, 0.85);
+            backdrop-filter: blur(4px);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        .portfolio-item:hover {
+            transform: translateY(-4px);
+            border-color: rgba(99, 102, 241, 0.4);
+            box-shadow: 0 12px 30px rgba(0,0,0,0.4);
+        }
+        .portfolio-item:hover .portfolio-overlay {
+            opacity: 1;
+        }
+        .portfolio-item:hover img {
+            transform: scale(1.05);
+        }
+        .portfolio-overlay span {
+            font-size: 0.85rem;
+            font-weight: 500;
+            letter-spacing: 0.05em;
+        }
+        .portfolio-info {
+            padding: 20px;
+        }
+        .portfolio-info h3 {
+            font-size: 1.15rem;
+            margin-bottom: 6px;
+            color: var(--text-main);
+        }
+        .portfolio-info p {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+        .skills-category {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 32px;
+            transition: all 0.3s ease;
+        }
+        .skills-category:hover {
+            transform: translateY(-4px);
+            border-color: rgba(99, 102, 241, 0.4);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
+        }
+        .skills-category h3 {
+            font-size: 1.25rem;
+            margin-bottom: 20px;
+            color: var(--text-main);
+        }
+        .skills-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            list-style: none;
+        }
+        .skill-item {
+            background-color: var(--bg-input);
+            border: 1px solid var(--border);
+            padding: 8px 16px;
+            border-radius: var(--radius-sm);
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: var(--text-muted);
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .skill-item:hover {
+            color: var(--text-main);
+            border-color: var(--primary);
+            background-color: rgba(99, 102, 241, 0.05);
+        }
+        .info-footer {
+            background-color: #070709;
+            padding: 60px 0;
+            border-top: 1px solid var(--border);
+        }
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+        .info-item {
+            background: var(--bg-card);
+            padding: 24px;
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border);
+            text-align: center;
+            transition: transform 0.2s;
+        }
+        .info-item:hover {
+            transform: translateY(-2px);
+        }
+        .info-item p {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            line-height: 1.6;
+        }
+        .copyright {
+            text-align: center;
+            padding: 24px 0;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            border-top: 1px solid var(--border);
+            background-color: #070709;
+        }
+        .copyright span {
+            color: var(--text-main);
+            font-weight: 500;
+        }
+        @media (max-width: 968px) {
+            .portfolio-grid, .skills-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        @media (max-width: 768px) {
+            section {
+                padding: 70px 0;
+            }
+            .hero-grid, .portfolio-grid, .skills-grid, .info-grid {
+                grid-template-columns: 1fr;
+            }
+            .hero {
+                padding-top: 130px;
+                text-align: center;
+            }
+            .hero-text h1 {
+                font-size: 2.8rem;
+            }
+            .hero-text p {
+                margin: 0 auto 32px auto;
+            }
+            .social-container {
+                justify-content: center;
+            }
+            .hero-image-wrapper {
+                margin-top: 20px;
+            }
+            nav ul {
+                display: flex;
+                gap: 16px;
+                padding: 6px 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container nav-container">
+            <div class="logo">RH</div>
+            <nav>
+                <ul>
+                    <li><a href="#about" class="active">About</a></li>
+                    <li><a href="#projects">Projects</a></li>
+                    <li><a href="#skills">Skills</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero" id="about">
+        <div class="container hero-grid">
+            <div class="hero-text">
+                <h2>Reiner Homigop</h2>
+                <h1><span>CS Student</span> & Developer</h1>
+                <p>Hi, I’m a Computer Science student from Basco, Batanes. I build clear, accessible, and impactful digital projects that connect ideas with people.</p>
+                
+                <div class="social-container">
+                    <a href="https://github.com/yourusername" target="_blank" rel="noopener noreferrer" class="social-btn" title="GitHub">GitHub</a>
+                    <a href="https://linkedin.com/in/yourusername" target="_blank" rel="noopener noreferrer" class="social-btn" title="LinkedIn">LinkedIn</a>
+                    <a href="https://web.facebook.com/reiner.homigop" target="_blank" rel="noopener noreferrer" class="social-btn" title="Facebook">Facebook</a>
+                    <a href="mailto:Homigopreiner@gmail.com" class="social-btn" title="Email">Email</a>
+                </div>
+            </div>
+            <div class="hero-image-wrapper">
+                <div class="hero-shape-bg"></div>
+                <img src="profile7.png" alt="Reiner Homigop Portrait">
+            </div>
+        </div>
+    </section>
+
+    <section class="portfolio" id="projects">
+        <div class="container">
+            <h2 class="section-title">Featured Project</h2>
+            <p class="section-subtitle">Foodeagle is a campus-based storefront helping students discover and order diverse local meals around the university ecosystem seamlessly.</p>
+            
+            <div class="portfolio-grid">
+                <div class="portfolio-item">
+                    <div class="portfolio-item-image-box">
+                        <img src="project1.png" alt="Foodeagle UI Interface">
+                        <div class="portfolio-overlay">
+                            <span>View Interface</span>
+                        </div>
+                    </div>
+                    <div class="portfolio-info">
+                        <h3>Foodeagle Core</h3>
+                        <p>Menu marketplace interface design and ordering pipeline system.</p>
+                    </div>
+                </div>
+                <div class="portfolio-item">
+                    <div class="portfolio-item-image-box">
+                        <img src="project2.png" alt="Foodeagle Discover Panel">
+                        <div class="portfolio-overlay">
+                            <span>View Layout</span>
+                        </div>
+                    </div>
+                    <div class="portfolio-info">
+                        <h3>Discovery Engine</h3>
+                        <p>Locating and indexing local storefront dining setups around campus.</p>
+                    </div>
+                </div>
+                <div class="portfolio-item">
+                    <div class="portfolio-item-image-box">
+                        <img src="project3.png" alt="Foodeagle Analytics view">
+                        <div class="portfolio-overlay">
+                            <span>View System</span>
+                        </div>
+                    </div>
+                    <div class="portfolio-info">
+                        <h3>User Experience</h3>
+                        <p>Optimized checkouts ensuring accessible navigation for busy students.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="skills" id="skills">
+        <div class="container">
+            <h2 class="section-title">Skills & Tools</h2>
+            <p class="section-subtitle">A compilation of technical concepts, programming languages, architectures, and software spaces I use to turn structural theories into execution.</p>
+            
+            <div class="skills-grid">
+                <div class="skills-category">
+                    <h3>Languages</h3>
+                    <ul class="skills-list">
+                        <li class="skill-item">HTML5 / CSS3</li>
+                        <li class="skill-item">JavaScript</li>
+                        <li class="skill-item">Python</li>
+                        <li class="skill-item">Java</li>
+                        <li class="skill-item">C#</li>
+                        <li class="skill-item">SQL</li>
+                    </ul>
+                </div>
+
+                <div class="skills-category">
+                    <h3>Frameworks</h3>
+                    <ul class="skills-list">
+                        <li class="skill-item">Node.js</li>
+                        <li class="skill-item">Bootstrap</li>
+                    </ul>
+                </div>
+
+                <div class="skills-category">
+                    <h3>Tools & Software</h3>
+                    <ul class="skills-list">
+                        <li class="skill-item">Git / GitHub</li>
+                        <li class="skill-item">VS Code</li>
+                        <li class="skill-item">MySQL</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="info-footer">
+        <div class="container info-grid">
+            <div class="info-item">
+                <p>Basco, Batanes <br>Philippines</p>
+            </div>
+            <div class="info-item">
+                <p>Homigopreiner@gmail.com</p>
+            </div>
+            <div class="info-item">
+                <p>+63 960 577 9362<br>Available for Projects</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="copyright">
+        <p>© 2026 <span>Reiner Homigop</span>. Built with clean code.</p>
+    </div>
+
+</body>
+</html>
